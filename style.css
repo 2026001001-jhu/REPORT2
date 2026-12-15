@@ -42,7 +42,13 @@ body {
   display: none;
 }
 
+.error   { background-color: #fef3c7; color: #92400e; }
+.loading { background-color: #e5e7eb; color: #374151; }
+.notfound { background-color: #ffedd5; color: #c2410c; }
+.fail    { background-color: #fee2e2; color: #b91c1c; }
+
 #weather {
+  display: none;
   background-color: white;
   padding: 20px;
   border-radius: 12px;

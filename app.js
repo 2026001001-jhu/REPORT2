@@ -1,1 +1,90 @@
-console.log("테스트");
+$(document).ready(function () {
+
+function showStatus(type, message) {
+  $('#status')
+    .removeClass('error loading notfound fail')
+    .addClass(type)
+    .text(message)
+    .show();
+}
+
+function hideStatus() {
+  $('#status').hide();
+}
+
+function getWeatherText(code) {
+  if (code === 0) return '☀️ 맑음';
+  if (code <= 3) return '⛅ 흐림';
+  if (code <= 48) return '🌫 안개';
+  if (code <= 57) return '🌦 이슬비';
+  if (code <= 67) return '🌧 비';
+  if (code <= 77) return '❄️ 눈';
+  if (code <= 82) return '🌧 소나기';
+  if (code <= 86) return '❄️ 눈 소나기';
+  return '⛈ 뇌우';
+}
+
+async function getWeather(lat, lon) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&wind_speed_unit=ms`;
+  const res = await fetch(url);
+  const data = await res.json();
+  return data.current;
+}
+
+function showWeather(place, current) {
+  $('#cityN').text(`${place.name}, ${place.country}`);
+  $('#desc').text(getWeatherText(current.weather_code));
+  $('#temp').text(current.temperature_2m);
+  $('#feel').text(current.apparent_temperature);
+  $('#subdo').text(current.relative_humidity_2m);
+  $('#wind').text(current.wind_speed_10m);
+  $('#weather').show();
+}
+
+async function getCoords(city) {
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ko`;
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (!data.results) {
+    return null;
+  }
+  return data.results[0];
+}
+
+async function search() {
+  const city = $('#city').val().trim();
+
+  if (city === '') {
+    showStatus('error', '도시명을 입력해주세요.');
+    return;
+  }
+
+  showStatus('loading', '불러오는 중...');
+
+  try {
+    const place = await getCoords(city);
+
+    if (place === null) {
+      showStatus('notfound', `'${city}' 도시를 찾을 수 없습니다.`);
+      return;
+    }
+
+    const current = await getWeather(place.latitude, place.longitude);
+    showWeather(place, current);
+    hideStatus();
+
+  } catch (err) {
+    showStatus('fail', '오류가 발생했습니다.');
+  }
+}
+
+$('#searchB').on('click', search);
+
+$('#city').on('keypress', function (e) {
+  if (e.key === 'Enter') {
+    search();
+  } 
+});
+
+});
