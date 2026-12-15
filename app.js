@@ -1,5 +1,9 @@
 $(document).ready(function () {
 
+let tempC = null;
+let tempFeelC = null;
+let isCelsius = true;
+
 const cityMap = {
   '서울': 'Seoul',
   '부산': 'Busan',
@@ -14,10 +18,6 @@ const cityMap = {
   '런던': 'London',
   '파리': 'Paris'
 };
-
-let tempC = null;
-let tempFeelC = null;
-let isCelsius = true;
 
 function toF(c) {
   return Math.round((c * 9 / 5 + 32) * 10) / 10;
@@ -83,7 +83,7 @@ function showWeather(place, current) {
 }
 async function getCoords(city) {
   const q = cityMap[city] || city;
-  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ko`;
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=ko`;
   const res = await fetch(url);
   const data = await res.json();
 
