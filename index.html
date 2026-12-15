@@ -6,7 +6,31 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    마이크 테스트
+    <div>
+        <h1>제목</h1>
+
+        <div id="search">
+            <input type="text" id="city" placeholder="도시명 입력">
+            <button id="searchB">검색</button>
+        </div>
+
+        이 아래 상태메시지 있다
+        <div id="status"></div>
+        
+        <div id="weather">
+            <h2 id="cityN">도시명</h2>
+            <p id="desc">날씨설명</p>
+            <p>
+                <span id="temp">0</span><span id="ondo">°C</span>
+                <button id="ondoB">°F로 변경</button>
+            </p>
+            <p>체감온도<span id="feel">0</span>°</p>
+            <p>습도<span id="subdo">0</span>%</p>
+            <p>풍속<span id="wind">0</span>m/s</p>
+        </div>
+    </div>
+
+
     <script src="jquery-4.1.0.min.js"></script>
     <script src="app.js"></script>
 </body>
