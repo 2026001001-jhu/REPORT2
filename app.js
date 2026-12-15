@@ -1,5 +1,20 @@
 $(document).ready(function () {
 
+const cityMap = {
+  '서울': 'Seoul',
+  '부산': 'Busan',
+  '인천': 'Incheon',
+  '대구': 'Daegu',
+  '대전': 'Daejeon',
+  '광주': 'Gwangju',
+  '제주': 'Jeju',
+  '도쿄': 'Tokyo',
+  '오사카': 'Osaka',
+  '뉴욕': 'New York',
+  '런던': 'London',
+  '파리': 'Paris'
+};
+
 let tempC = null;
 let tempFeelC = null;
 let isCelsius = true;
@@ -67,6 +82,7 @@ function showWeather(place, current) {
   $('#weather').show();
 }
 async function getCoords(city) {
+  const q = cityMap[city] || city;
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ko`;
   const res = await fetch(url);
   const data = await res.json();
