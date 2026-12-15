@@ -1,5 +1,29 @@
 $(document).ready(function () {
 
+let tempC = null;
+let tempFeelC = null;
+let isCelsius = true;
+
+function toF(c) {
+  return Math.round((c * 9 / 5 + 32) * 10) / 10;
+}
+
+function renderTemp() {
+  if (tempC === null) return;
+
+  if (isCelsius) {
+    $('#temp').text(tempC);
+    $('#feel').text(tempFeelC);
+    $('#ondo').text('°C');
+    $('#ondoB').text('°F로 변경');
+  } else {
+    $('#temp').text(toF(tempC));
+    $('#feel').text(toF(tempFeelC));
+    $('#ondo').text('°F');
+    $('#ondoB').text('°C로 변경');
+  }
+}
+
 function showStatus(type, message) {
   $('#status')
     .removeClass('error loading notfound fail')
@@ -32,15 +56,16 @@ async function getWeather(lat, lon) {
 }
 
 function showWeather(place, current) {
+  tempC = current.temperature_2m;
+  tempFeelC = current.apparent_temperature;
+
   $('#cityN').text(`${place.name}, ${place.country}`);
   $('#desc').text(getWeatherText(current.weather_code));
-  $('#temp').text(current.temperature_2m);
-  $('#feel').text(current.apparent_temperature);
+  renderTemp();
   $('#subdo').text(current.relative_humidity_2m);
   $('#wind').text(current.wind_speed_10m);
   $('#weather').show();
 }
-
 async function getCoords(city) {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=ko`;
   const res = await fetch(url);
@@ -87,4 +112,9 @@ $('#city').on('keypress', function (e) {
   } 
 });
 
+$('#ondoB').on('click', function () {
+  isCelsius = !isCelsius;
+  $(this).toggleClass('active');
+  renderTemp();
+});
 });
